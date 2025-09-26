@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Login • Nexus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 flex items-center justify-center p-4">
+  <div class="bg-white/80 backdrop-blur rounded-xl shadow-xl w-full max-w-md p-6">
+    <div class="flex items-center gap-2 mb-4">
+      <div class="w-3 h-3 rounded bg-indigo-500"></div>
+      <div class="font-semibold text-indigo-700">Nexus</div>
+    </div>
+    <h1 class="text-2xl font-bold mb-1">¡Bienvenido!</h1>
+    <p class="text-sm text-gray-500 mb-4">Ingresa tus datos para continuar.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for category, message in messages %}
+            <div class="px-4 py-2 rounded border
+                        {% if category=='error' %}bg-red-50 border-red-200 text-red-700
+                        {% else %}bg-blue-50 border-blue-200 text-blue-700{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('login') }}" class="space-y-3">
+      <div>
+        <label class="text-sm text-gray-600">Email</label>
+        <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="email" type="email" required placeholder="tucorreo@ejemplo.com">
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Contraseña</label>
+        <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="password" type="password" required placeholder="••••••••">
+      </div>
+      <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded py-2">Iniciar sesión</button>
+      <a href="{{ url_for('index') }}" class="w-full inline-flex justify-center bg-gray-100 hover:bg-gray-200 rounded py-2">Volver</a>
+    </form>
+  </div>
+</body>
+</html>

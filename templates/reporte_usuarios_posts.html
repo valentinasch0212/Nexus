@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Reporte usuarios • Nexus{% endblock %}
+{% block page_title %}Usuarios y cantidad de posts{% endblock %}
+
+{% block content %}
+  <div class="overflow-x-auto bg-white rounded shadow">
+    <table class="min-w-full">
+      <thead class="bg-gray-50 text-left text-sm">
+        <tr>
+          <th class="px-4 py-2">#</th>
+          <th class="px-4 py-2">Nombre</th>
+          <th class="px-4 py-2">Email</th>
+          <th class="px-4 py-2">Total posts</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for r in filas %}
+        <tr>
+          <td class="px-4 py-2">{{ r[0] }}</td>
+          <td class="px-4 py-2">{{ r[1] }}</td>
+          <td class="px-4 py-2">{{ r[2] }}</td>
+          <td class="px-4 py-2 font-semibold">{{ r[3] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

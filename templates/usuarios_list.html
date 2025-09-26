@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Usuarios • Nexus{% endblock %}
+{% block page_title %}Usuarios{% endblock %}
+
+{% block content %}
+  {% if usuarios %}
+    <div class="bg-white rounded shadow divide-y">
+      {% for u in usuarios %}
+        <div class="p-4 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-indigo-100"></div>
+          <div class="flex-1">
+            <div class="font-medium">{{ u[1] }}</div>
+            <div class="text-sm text-gray-500">{{ u[2] }}</div>
+          </div>
+          <a href="{{ url_for('usuarios_edit', id_user=u[0]) }}" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Editar</a>
+          <form method="post" action="{{ url_for('usuarios_delete', id_user=u[0]) }}">
+            <button onclick="return confirm('¿Eliminar?')" class="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700 text-sm">Eliminar</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white rounded shadow p-6">No hay usuarios.</div>
+  {% endif %}
+
+  <div class="mt-4">
+    <a href="{{ url_for('usuarios_new') }}" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Nuevo usuario</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% if editar %}Editar post{% else %}Nuevo post{% endif %} • Nexus{% endblock %}
+{% block page_title %}{% if editar %}Editar post{% else %}Nuevo post{% endif %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="bg-white rounded shadow p-6 space-y-4">
+    <div>
+      <label class="text-sm text-gray-600">Título</label>
+      <input class="mt-1 w-full rounded border-gray-300" name="titulo" value="{{ post.titulo if editar else '' }}" required>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Tema</label>
+      <input class="mt-1 w-full rounded border-gray-300" name="tema" value="{{ post.tema if editar else '' }}" required>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Tipo</label>
+      <select class="mt-1 w-full rounded border-gray-300" name="id_tipo" required>
+        <option value="">Seleccione…</option>
+        {% for t in tipos %}
+          <option value="{{ t.id_tipo }}" {% if editar and t.id_tipo==post.id_tipo %}selected{% endif %}>{{ t.nombre_tipo }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Contenido</label>
+      <textarea class="mt-1 w-full rounded border-gray-300" name="contenido" rows="6" required>{{ post.contenido if editar else '' }}</textarea>
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">{% if editar %}Guardar cambios{% else %}Crear post{% endif %}</button>
+      <a class="px-4 py-2 rounded bg-gray-100 hover:bg-gray-200" href="{{ url_for('posts_list') }}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

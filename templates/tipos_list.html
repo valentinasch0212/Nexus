@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tipos • Nexus{% endblock %}
+{% block page_title %}Tipos de Post{% endblock %}
+
+{% block content %}
+  <div class="flex justify-between items-center mb-3">
+    <div></div>
+    <a href="{{ url_for('tipos_new') }}" class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Nuevo tipo</a>
+  </div>
+
+  {% if tipos %}
+    <div class="bg-white rounded shadow divide-y">
+      {% for t in tipos %}
+        <div class="p-4 flex items-center justify-between">
+          <div class="font-medium">{{ t[1] }}</div>
+          <div class="flex gap-2">
+            <a href="{{ url_for('tipos_edit', id_tipo=t[0]) }}" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Editar</a>
+            <form method="post" action="{{ url_for('tipos_delete', id_tipo=t[0]) }}">
+              <button onclick="return confirm('¿Eliminar?')" class="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700 text-sm">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white rounded shadow p-6">No hay tipos.</div>
+  {% endif %}
+{% endblock %}

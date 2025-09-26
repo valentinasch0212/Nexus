@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Editar comentario • Nexus{% endblock %}
+{% block page_title %}Editar comentario{% endblock %}
+
+{% block content %}
+  <form method="post" class="bg-white rounded shadow p-6 space-y-3 max-w-2xl">
+    <textarea class="w-full rounded border-gray-300" name="contenido" rows="6" required>{{ contenido }}</textarea>
+    <div class="flex gap-2">
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Guardar</button>
+      <a class="px-4 py-2 rounded bg-gray-100 hover:bg-gray-200" href="{{ url_for('posts_view', id_post=post_id) }}">Volver</a>
+    </div>
+  </form>
+{% endblock %}

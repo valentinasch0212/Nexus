@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if editar %}Editar tipo{% else %}Nuevo tipo{% endif %} • Nexus{% endblock %}
+{% block page_title %}{% if editar %}Editar tipo{% else %}Nuevo tipo{% endif %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="bg-white rounded shadow p-6 space-y-4 max-w-md">
+    <div>
+      <label class="text-sm text-gray-600">Nombre del tipo</label>
+      <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="nombre_tipo" value="{{ tipo[1] if editar else '' }}" required>
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">{% if editar %}Guardar{% else %}Crear{% endif %}</button>
+      <a href="{{ url_for('tipos_list') }}" class="px-4 py-2 rounded bg-gray-100 hover:bg-gray-200">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

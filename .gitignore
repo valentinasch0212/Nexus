@@ -1,0 +1,25 @@
+# Entornos virtuales
+.venv/
+venv/
+.env/
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Archivos del sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Configuración sensible
+.env
+instance/
+
+# Logs y artefactos
+*.log
+dist/
+build/

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Posts • Nexus{% endblock %}
+{% block page_title %}Posts{% endblock %}
+
+{% block content %}
+  <!-- Filtros -->
+  <form method="get" class="bg-white rounded shadow p-4 mb-4 grid md:grid-cols-4 gap-3">
+    <div>
+      <label class="text-sm text-gray-600">Autor</label>
+      <select class="mt-1 w-full rounded border-gray-300" name="autor">
+        <option value="">Todos</option>
+        {% for a in autores %}<option value="{{ a.id_user }}">{{ a.nombre }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Tipo</label>
+      <select class="mt-1 w-full rounded border-gray-300" name="tipo">
+        <option value="">Todos</option>
+        {% for t in tipos %}<option value="{{ t.id_tipo }}">{{ t.nombre_tipo }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Tema</label>
+      <input class="mt-1 w-full rounded border-gray-300" name="tema" placeholder="Tema…">
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Buscar</label>
+      <input class="mt-1 w-full rounded border-gray-300" name="q" placeholder="Título o contenido…">
+    </div>
+    <div class="md:col-span-4 flex justify-end">
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Filtrar</button>
+    </div>
+  </form>
+
+  {% if posts %}
+    <div class="bg-white rounded shadow divide-y">
+      {% for p in posts %}
+        <div class="p-4">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="font-semibold">{{ p.titulo }}</h3>
+              <p class="text-sm text-gray-600">Tema: {{ p.tema }} · Tipo: {{ p.tipo }} · Autor: {{ p.autor }}</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="{{ url_for('posts_view', id_post=p.id_post) }}" class="px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 text-sm">Ver</a>
+              {% if g.user %}
+                <a href="{{ url_for('posts_edit', id_post=p.id_post) }}" class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Editar</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white rounded shadow p-6">No hay posts.</div>
+  {% endif %}
+
+  {% if g.user %}
+    <div class="mt-4">
+      <a class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700" href="{{ url_for('posts_new') }}">Nuevo post</a>
+    </div>
+  {% endif %}
+{% endblock %}

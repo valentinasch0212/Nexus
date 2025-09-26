@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ post.titulo }} • Nexus{% endblock %}
+{% block page_title %}{{ post.titulo }}{% endblock %}
+
+{% block content %}
+  <div class="bg-white rounded shadow p-6">
+    <p class="text-sm text-gray-600 mb-3">
+      Tema: {{ post.tema }} · Tipo: {{ post.tipo }} · Autor: {{ post.autor }}
+    </p>
+    <div class="whitespace-pre-wrap">{{ post.contenido }}</div>
+  </div>
+
+  <div class="bg-white rounded shadow p-6 mt-4">
+    <h3 class="font-semibold mb-3">Comentarios</h3>
+    {% if comentarios %}
+      <div class="divide-y">
+        {% for c in comentarios %}
+          <div class="py-3">
+            <div class="text-sm text-gray-600 mb-1"><strong>{{ c.autor }}</strong></div>
+            <div class="whitespace-pre-wrap text-sm">{{ c.contenido }}</div>
+            {% if g.user and g.user.id_user == c.id_user %}
+              <div class="mt-2 flex gap-2">
+                <a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm" href="{{ url_for('comments_edit', id_com=c.id_com) }}">Editar</a>
+                <form method="post" action="{{ url_for('comments_delete', id_com=c.id_com) }}">
+                  <button onclick="return confirm('Eliminar comentario?')" class="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700 text-sm">Eliminar</button>
+                </form>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-sm text-gray-500">Aún no hay comentarios.</div>
+    {% endif %}
+  </div>
+
+  {% if g.user %}
+  <div class="bg-white rounded shadow p-6 mt-4">
+    <h3 class="font-semibold mb-3">Agregar comentario</h3>
+    <form method="post" action="{{ url_for('comments_add', id_post=post.id_post) }}" class="space-y-3">
+      <textarea class="w-full rounded border-gray-300" name="contenido" rows="4" required placeholder="Escribe tu comentario…"></textarea>
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Comentar</button>
+    </form>
+  </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if editar %}Editar usuario{% else %}Nuevo usuario{% endif %} • Nexus{% endblock %}
+{% block page_title %}{% if editar %}Editar usuario{% else %}Nuevo usuario{% endif %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="bg-white rounded shadow p-6 space-y-4 max-w-lg">
+    <div>
+      <label class="text-sm text-gray-600">Nombre</label>
+      <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="nombre" value="{{ user[1] if editar else '' }}" required>
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Email</label>
+      <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="email" value="{{ user[2] if editar else '' }}" required type="email">
+    </div>
+    <div>
+      <label class="text-sm text-gray-600">Contraseña {% if editar %}<span class="text-gray-400">(deja vacío para no cambiar)</span>{% endif %}</label>
+      <input class="mt-1 w-full rounded border-gray-300 focus:ring-2 focus:ring-indigo-500" name="password" type="password" {% if not editar %}required{% endif %}>
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">{% if editar %}Guardar{% else %}Crear{% endif %}</button>
+      <a href="{{ url_for('usuarios_list') }}" class="px-4 py-2 rounded bg-gray-100 hover:bg-gray-200">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
